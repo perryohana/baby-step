@@ -39,6 +39,16 @@
   --color-shadow: #000000;
   --color-scrim: #000000;
 
+  /* Dark welcome-hero panel — the welcome web screen in stitch uses these
+     values from DESIGN.md's dark palette for its sign-in panel. */
+  --color-hero-background: #16130D;
+  --color-hero-on-surface: #E9E1D7;
+  --color-hero-on-surface-variant: #C2C8C2;
+  --color-hero-surface-container: #221F19;
+  --color-hero-surface-container-high: #2D2A23;
+  --color-hero-outline: #8C928D;
+  --color-hero-primary: #AECEBC;
+
   /* Font families */
   --font-heading: 'Rubik', system-ui, sans-serif;
   --font-body: 'Heebo', system-ui, sans-serif;
@@ -162,6 +172,33 @@
 /* Base */
 * {
   box-sizing: border-box;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-size: var(--text-title-md-size);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+input {
+  font: inherit;
 }
 
 body {
