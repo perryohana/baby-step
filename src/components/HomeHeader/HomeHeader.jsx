@@ -5,9 +5,8 @@ export const categories = ['היום', 'חשוב לדעת', 'קפיצות גדי
 
 function HomeHeader({ onChatClick, selectedCategory = categories[0], onCategorySelect }) {
   return (
-    <header className="home-header">
-      <div className="home-header__inner">
-        <div className="home-header__row">
+    <div className="home-header">
+      <div className="home-header__row">
           <div className="home-header__context">
             <div className="home-header__avatar" aria-label="אווטאר של נועם">
               נ
@@ -57,8 +56,7 @@ function HomeHeader({ onChatClick, selectedCategory = categories[0], onCategoryS
             />
           ))}
         </nav>
-      </div>
-    </header>
+    </div>
   )
 }
 

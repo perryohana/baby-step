@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom'
+import Navbar from '../../components/Navbar/Navbar'
 import Footer from '../../components/Footer/Footer'
 import ChatHeader from '../../components/ChatHeader/ChatHeader'
 import ChatBubble from '../../components/ChatBubble/ChatBubble'
@@ -10,7 +11,9 @@ function ChatPage() {
 
   return (
     <div className="chat-page">
-      <ChatHeader onBack={() => navigate('/home')} />
+      <Navbar>
+        <ChatHeader onBack={() => navigate('/home')} />
+      </Navbar>
 
       <main className="chat-page__main">
         <ChatBubble role="user" text="הוא לא נרדם בלילה, מה לעשות?" />

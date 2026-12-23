@@ -1,5 +1,4 @@
 import { useNavigate } from 'react-router-dom'
-import Navbar from '../../components/Navbar/Navbar'
 import Footer from '../../components/Footer/Footer'
 import Logo from '../../components/Logo/Logo'
 import LoginButton from '../../components/LoginButton/LoginButton'
@@ -11,7 +10,6 @@ function LandingPage() {
 
   return (
     <div className="landing-page">
-      <Navbar />
       <main className="landing-page__main">
         <section className="landing-page__hero">
           <img

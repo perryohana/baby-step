@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import Navbar from '../../components/Navbar/Navbar'
 import Footer from '../../components/Footer/Footer'
 import ProgressBar from '../../components/ProgressBar/ProgressBar'
 import Chip from '../../components/Chip/Chip'
@@ -16,9 +17,9 @@ function WelcomeQuestionsPage() {
 
   return (
     <div className="welcome-page">
-      <header className="welcome-page__topbar">
+      <Navbar sticky={false}>
         <h1 className="welcome-page__topbar-title">נעים להכיר</h1>
-      </header>
+      </Navbar>
 
       <div className="welcome-page__progress">
         <ProgressBar stepLabel="שלב 2 מתוך 3" percent={66} />

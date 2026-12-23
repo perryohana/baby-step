@@ -2,8 +2,7 @@ import './ChatHeader.css'
 
 function ChatHeader({ onBack }) {
   return (
-    <header className="chat-header">
-      <div className="chat-header__inner">
+    <div className="chat-header">
         <button
           type="button"
           className="chat-header__back"
@@ -21,8 +20,7 @@ function ChatHeader({ onBack }) {
           <h1 className="chat-header__title">צ׳אט עם Baby Step</h1>
           <span className="chat-header__subtitle">נועם, בן 7 שבועות</span>
         </div>
-      </div>
-    </header>
+    </div>
   )
 }
 

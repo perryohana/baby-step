@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import Navbar from '../../components/Navbar/Navbar'
 import Footer from '../../components/Footer/Footer'
 import HomeHeader, { categories } from '../../components/HomeHeader/HomeHeader'
 import SectionHeader from '../../components/SectionHeader/SectionHeader'
@@ -153,11 +154,13 @@ function HomePage() {
 
   return (
     <div className="home-page">
-      <HomeHeader
-        onChatClick={() => navigate('/chat')}
-        selectedCategory={selectedCategory}
-        onCategorySelect={setSelectedCategory}
-      />
+      <Navbar>
+        <HomeHeader
+          onChatClick={() => navigate('/chat')}
+          selectedCategory={selectedCategory}
+          onCategorySelect={setSelectedCategory}
+        />
+      </Navbar>
 
       <main className="home-page__main">
         {showSection('קפיצות גדילה') && (
