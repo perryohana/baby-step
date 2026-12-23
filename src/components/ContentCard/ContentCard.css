@@ -1,0 +1,106 @@
+.content-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface-container-lowest);
+  box-shadow: var(--shadow-soft);
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Small interactive card (recommendations, recipes) */
+.content-card--interactive {
+  gap: var(--space-gutter-sm);
+  padding: var(--space-gutter-md);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-surface-container);
+  transition: border-color var(--motion-state-change-duration)
+    var(--motion-state-change-easing);
+}
+
+.content-card--interactive:hover {
+  border-color: var(--color-primary);
+}
+
+.content-card__image {
+  width: 100%;
+  height: 128px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--color-surface-container-low);
+}
+
+.content-card__image img,
+.content-card__week-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.content-card__title {
+  margin: 0;
+  font-family: var(--text-title-md-font);
+  font-size: var(--text-title-md-size);
+  font-weight: var(--text-title-md-weight);
+  line-height: var(--text-title-md-line-height);
+  color: var(--color-on-surface);
+}
+
+.content-card__text {
+  margin: 0;
+  font-family: var(--text-body-md-font);
+  font-size: var(--text-body-md-size);
+  line-height: var(--text-body-md-line-height);
+  color: var(--color-on-surface-variant);
+}
+
+.content-card__text--sm {
+  font-size: var(--text-body-sm-size);
+  line-height: var(--text-body-sm-line-height);
+}
+
+/* Wide elevated week card */
+.content-card--week {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--space-gutter-lg);
+  align-items: center;
+  padding: var(--space-gutter-lg);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-surface-container);
+}
+
+.content-card__week-image {
+  height: 208px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-surface-container-low);
+}
+
+.content-card__week-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-gutter-sm);
+}
+
+.content-card__eyebrow {
+  font-family: var(--text-label-sm-font);
+  font-size: var(--text-label-sm-size);
+  font-weight: var(--text-label-sm-weight);
+  line-height: var(--text-label-sm-line-height);
+  color: var(--color-primary);
+}
+
+.content-card__week-title {
+  margin: 0;
+  font-family: var(--text-headline-md-font);
+  font-size: var(--text-headline-md-size);
+  font-weight: var(--text-headline-md-weight);
+  line-height: var(--text-headline-md-line-height);
+  color: var(--color-on-surface);
+}
+
+@media (max-width: 767px) {
+  .content-card--week {
+    grid-template-columns: 1fr;
+  }
+}
