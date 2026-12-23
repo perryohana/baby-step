@@ -18,7 +18,7 @@ const images = {
   tea: { image: '/images/recipe-tea.png', alt: 'כוס חליטת קמומיל ושומר חמימה' },
 }
 
-const mohSource = 'מקור: משרד הבריאות'
+const sampleSource = 'תוכן לדוגמה'
 
 const recommendations = [
   { ...images.sleep, title: 'שינה', text: 'עמעמי את האורות וצרי טקס ערב קצר שחוזר על עצמו.' },
@@ -32,7 +32,7 @@ const recipes = [
   { ...images.tea, title: 'חליטת קמומיל ושומר', text: 'משקה חמים ומרגיע שתומך בנוזלים ובמנוחה שלך.' },
 ]
 
-const withSource = (cards) => cards.map((card) => ({ ...card, source: mohSource }))
+const withSource = (cards) => cards.map((card) => ({ ...card, source: sampleSource }))
 
 const categorySections = {
   'חשוב לדעת': [
@@ -149,8 +149,9 @@ function CardsSection({ title, cards }) {
 function HomePage() {
   const navigate = useNavigate()
   const [selectedCategory, setSelectedCategory] = useState(categories[0])
-  const showSection = (category) =>
-    selectedCategory === 'היום' || selectedCategory === category
+  // "היום" shows only the four sections from the stitch home screen;
+  // every other category shows its own sections when selected.
+  const showSection = (category) => selectedCategory === category
 
   return (
     <div className="home-page">
@@ -163,7 +164,7 @@ function HomePage() {
       </Navbar>
 
       <main className="home-page__main">
-        {showSection('קפיצות גדילה') && (
+        {(showSection('היום') || showSection('קפיצות גדילה')) && (
           <section className="home-page__section">
             <SectionHeader title="קפיצת גדילה" />
             <GrowthSpurtCard
