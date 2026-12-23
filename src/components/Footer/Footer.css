@@ -32,3 +32,10 @@
 .footer__link:hover {
   color: var(--color-primary-container);
 }
+
+@media (max-width: 480px) {
+  .footer__inner {
+    justify-content: center;
+    text-align: center;
+  }
+}

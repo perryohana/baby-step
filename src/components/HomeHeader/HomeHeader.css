@@ -176,3 +176,34 @@
     display: none;
   }
 }
+
+@media (max-width: 480px) {
+  .home-header__context {
+    flex: 1;
+    gap: var(--space-gutter-sm);
+  }
+
+  .home-header__avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .home-header__icon-button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .home-header__chat-button {
+    padding: var(--space-gutter-sm) var(--space-gutter-md);
+  }
+
+  .home-header__child-name {
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .home-header__child-name > span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
