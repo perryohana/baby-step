@@ -1,0 +1,92 @@
+.chat-input-bar {
+  border-top: 1px solid var(--color-surface-container);
+  background: var(--color-surface-container-lowest);
+  padding: var(--space-gutter-lg) var(--space-page-margin);
+}
+
+.chat-input-bar__inner {
+  max-width: 1024px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-gutter-md);
+}
+
+.chat-input-bar__suggestions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-gutter-sm);
+  flex-wrap: wrap;
+}
+
+.chat-input-bar__suggestions-label {
+  flex-shrink: 0;
+  font-family: var(--text-label-sm-font);
+  font-size: var(--text-label-sm-size);
+  font-weight: var(--text-label-sm-weight);
+  line-height: var(--text-label-sm-line-height);
+  color: var(--color-on-surface-variant);
+}
+
+.chat-input-bar__form {
+  display: flex;
+  align-items: center;
+  gap: var(--space-gutter-md);
+}
+
+.chat-input-bar__field {
+  flex: 1;
+}
+
+.chat-input-bar__sr-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.chat-input-bar__input {
+  width: 100%;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  padding: var(--space-gutter-md) var(--space-gutter-lg);
+  font-family: var(--text-body-md-font);
+  font-size: var(--text-body-md-size);
+  line-height: var(--text-body-md-line-height);
+  color: var(--color-on-surface);
+}
+
+.chat-input-bar__input::placeholder {
+  color: var(--color-on-surface-variant);
+}
+
+.chat-input-bar__input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.chat-input-bar__send {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  border: none;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--motion-state-change-duration)
+    var(--motion-state-change-easing);
+}
+
+.chat-input-bar__send:hover {
+  background: var(--color-primary-container);
+}
