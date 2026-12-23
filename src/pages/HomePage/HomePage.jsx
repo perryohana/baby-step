@@ -7,137 +7,143 @@ import GrowthSpurtCard from '../../components/GrowthSpurtCard/GrowthSpurtCard'
 import ContentCard from '../../components/ContentCard/ContentCard'
 import './HomePage.css'
 
+const images = {
+  week7: { image: '/images/week7.png', alt: 'תינוק בן 7 שבועות מביט בסקרנות' },
+  sleep: { image: '/images/rec-sleep.png', alt: 'חדר שינה רגוע לתינוק' },
+  feeding: { image: '/images/rec-feeding.png', alt: 'אם מחזיקה את יד תינוקה' },
+  tummy: { image: '/images/rec-tummy.png', alt: 'תינוק על שמיכת פעילות' },
+  oats: { image: '/images/recipe-oats.png', alt: 'שייק שיבולת שועל ותמרים בכוס קרמיקה' },
+  bites: { image: '/images/recipe-bites.png', alt: 'כדורי אנרגיה מטחינה ושקדים' },
+  tea: { image: '/images/recipe-tea.png', alt: 'כוס חליטת קמומיל ושומר חמימה' },
+}
+
+const mohSource = 'מקור: משרד הבריאות'
+
 const recommendations = [
-  {
-    image: '/images/rec-sleep.png',
-    alt: 'חדר שינה רגוע לתינוק',
-    title: 'שינה',
-    text: 'עמעמי את האורות וצרי טקס ערב קצר שחוזר על עצמו.',
-  },
-  {
-    image: '/images/rec-feeding.png',
-    alt: 'אם מחזיקה את יד תינוקה',
-    title: 'האכלה',
-    text: 'שימי לב לתנועות הפה והידיים כדי לזהות רעב מוקדם.',
-  },
-  {
-    image: '/images/rec-tummy.png',
-    alt: 'תינוק על שמיכת פעילות',
-    title: 'זמן בטן',
-    text: 'התחילי ב־3–5 דקות רגועות על שמיכה רכה כשנועם ערני.',
-  },
+  { ...images.sleep, title: 'שינה', text: 'עמעמי את האורות וצרי טקס ערב קצר שחוזר על עצמו.' },
+  { ...images.feeding, title: 'האכלה', text: 'שימי לב לתנועות הפה והידיים כדי לזהות רעב מוקדם.' },
+  { ...images.tummy, title: 'זמן בטן', text: 'התחילי ב־3–5 דקות רגועות על שמיכה רכה כשנועם ערני.' },
 ]
 
 const recipes = [
-  {
-    image: '/images/recipe-oats.png',
-    alt: 'שייק שיבולת שועל ותמרים בכוס קרמיקה',
-    title: 'שייק שיבולת שועל ותמרים',
-    text: 'מהיר להכנה ביד אחת, משביע ומחזיר אנרגיה בבוקר.',
-  },
-  {
-    image: '/images/recipe-bites.png',
-    alt: 'כדורי אנרגיה מטחינה ושקדים',
-    title: 'כדורי טחינה ושקדים',
-    text: 'נשנוש מזין שאפשר להכין מראש ולאכול ליד ההאכלות.',
-  },
-  {
-    image: '/images/recipe-tea.png',
-    alt: 'כוס חליטת קמומיל ושומר חמימה',
-    title: 'חליטת קמומיל ושומר',
-    text: 'משקה חמים ומרגיע שתומך בנוזלים ובמנוחה שלך.',
-  },
+  { ...images.oats, title: 'שייק שיבולת שועל ותמרים', text: 'מהיר להכנה ביד אחת, משביע ומחזיר אנרגיה בבוקר.' },
+  { ...images.bites, title: 'כדורי טחינה ושקדים', text: 'נשנוש מזין שאפשר להכין מראש ולאכול ליד ההאכלות.' },
+  { ...images.tea, title: 'חליטת קמומיל ושומר', text: 'משקה חמים ומרגיע שתומך בנוזלים ובמנוחה שלך.' },
 ]
 
-const importantInfo = [
-  {
-    image: '/images/rec-sleep.png',
-    alt: 'חדר שינה רגוע לתינוק',
-    title: 'שינה בטוחה',
-    text: 'משכיבים על הגב, על מזרן יציב וללא כריות או שמיכות רפויות במיטה.',
-  },
-  {
-    image: '/images/week7.png',
-    alt: 'תינוק שוכב ומביט למעלה',
-    title: 'חום אצל תינוקות',
-    text: 'מתחת לגיל 3 חודשים, חום מעל 38 מעלות מחייב פנייה לרופא/ה.',
-  },
-  {
-    image: '/images/rec-feeding.png',
-    alt: 'אם מחזיקה את יד תינוקה',
-    title: 'סימני רעב מוקדמים',
-    text: 'תנועות פה וידיים לפה מופיעות לפני הבכי — כדאי להקדים אותו.',
-  },
-  {
-    image: '/images/rec-tummy.png',
-    alt: 'תינוק על שמיכת פעילות',
-    title: 'ביקור טיפת חלב',
-    text: 'בדיקת השקילה הבאה של נועם מתקרבת — כדאי לקבוע תור מראש.',
-  },
-]
+const withSource = (cards) => cards.map((card) => ({ ...card, source: mohSource }))
 
-const growthSpurts = [
-  {
-    image: '/images/week7.png',
-    alt: 'תינוק בן 7 שבועות מביט בסקרנות',
-    title: 'שבוע 8: הקפיצה הבאה',
-    text: 'ייתכנו כמה ימים עם יותר בכי ורעב — זה תקין וחולף.',
-  },
-  {
-    image: '/images/rec-feeding.png',
-    alt: 'אם מחזיקה את יד תינוקה',
-    title: 'איך תומכים בקפיצה',
-    text: 'הרבה קרבה, האכלות תכופות ומנוחה עוזרים לעבור אותה בקלות.',
-  },
-  {
-    image: '/images/rec-sleep.png',
-    alt: 'חדר שינה רגוע לתינוק',
-    title: 'שינה בזמן קפיצה',
-    text: 'השינה עשויה להשתבש לכמה ימים — חוזרים לשגרה בהדרגה.',
-  },
-]
+const categorySections = {
+  'חשוב לדעת': [
+    {
+      title: 'בטיחות בבית',
+      cards: withSource([
+        { ...images.sleep, title: 'שינה בטוחה', text: 'משכיבים את נועם על הגב, על מזרן יציב וללא שמיכות רפויות.' },
+        { ...images.week7, title: 'סביבת שינה', text: 'מיטה בחדר שלכם בחודשים הראשונים מקלה על ההשגחה בלילה.' },
+        { ...images.tummy, title: 'משחק בטוח', text: 'משטח יציב, צעצועים רכים והשגחה קרובה — זה כל מה שצריך.' },
+        { ...images.tea, title: 'חום בבית', text: 'טמפרטורה נעימה של 22–24 מעלות מתאימה לרוב התינוקות.' },
+        { ...images.feeding, title: 'אחיזה נכונה', text: 'תמיכה בראש ובצוואר בכל הרמה — לאט ובביטחון.' },
+        { ...images.oats, title: 'בטיחות במטבח', text: 'מכינים הכל מראש כדי שהידיים יהיו פנויות לנועם.' },
+      ]),
+    },
+    {
+      title: 'בריאות ומעקב',
+      cards: withSource([
+        { ...images.feeding, title: 'סימני רעב', text: 'תנועות פה וידיים לפה מופיעות לפני הבכי — אפשר להקדים אותו.' },
+        { ...images.bites, title: 'עלייה במשקל', text: 'שקילה בטיפת חלב אחת לכמה שבועות מספיקה כשהכל תקין.' },
+        { ...images.week7, title: 'חום אצל תינוקות', text: 'מתחת לגיל 3 חודשים, חום מעל 38 מעלות מחייב פנייה לרופא/ה.' },
+        { ...images.sleep, title: 'כמה שינה צריך', text: 'בגיל הזה רוב התינוקות ישנים 14–17 שעות ביממה, במנות קטנות.' },
+        { ...images.tummy, title: 'התפתחות מוטורית', text: 'כל תינוק בקצב שלו — ההשוואה היחידה שחשובה היא לנועם של אתמול.' },
+        { ...images.tea, title: 'חיסונים בזמן', text: 'תזכורת עדינה: חיסוני חודשיים מתקרבים — שווה לקבוע תור.' },
+      ]),
+    },
+  ],
+  'קפיצות גדילה': [
+    {
+      title: 'הקפיצה הקרובה',
+      cards: [
+        { ...images.week7, title: 'שבוע 8: מה מרגישים', text: 'ייתכנו ימים עם יותר בכי ורעב — זה תקין וחולף.' },
+        { ...images.feeding, title: 'יותר האכלות', text: 'הגוף הקטן מבקש אנרגיה לגדילה — ההאכלות מתקרבות זו לזו.' },
+        { ...images.sleep, title: 'שינה חטופה', text: 'השינה עשויה להשתבש לכמה ימים — חוזרים לשגרה בהדרגה.' },
+        { ...images.oats, title: 'כוחות גם לך', text: 'ארוחה מזינה ומהירה עוזרת לעבור ימים עמוסים.' },
+        { ...images.tummy, title: 'ערנות חדשה', text: 'אחרי הקפיצה מגיעות יכולות חדשות — מבטים, קולות וחיוכים.' },
+        { ...images.tea, title: 'רגע של רוגע', text: 'כשנועם נרגע, גם לך מגיעה כוס תה חמה בשקט.' },
+      ],
+    },
+    {
+      title: 'איך עוברים אותה יחד',
+      cards: [
+        { ...images.tummy, title: 'קרבה ומגע', text: 'חיבוק, נשיאה ומגע עור לעור מרגיעים בימים סוערים.' },
+        { ...images.bites, title: 'נשנוש ליד היד', text: 'כדורי אנרגיה מוכנים מראש — בדיוק בשביל האכלות ליליות.' },
+        { ...images.week7, title: 'לזהות את הסימנים', text: 'חוסר שקט פתאומי הוא לרוב סימן לקפיצה, לא צעד אחורה.' },
+        { ...images.tea, title: 'סבלנות רכה', text: 'הקפיצה חולפת תוך כמה ימים — ואתם יוצאים ממנה קרובים יותר.' },
+        { ...images.sleep, title: 'ערב רגוע יותר', text: 'מפחיתים גירויים לקראת הערב — אורות נמוכים וקול שקט.' },
+        { ...images.feeding, title: 'להיעזר בסביבה', text: 'זה בסדר לבקש עזרה — שינה של שעתיים ברצף שווה זהב.' },
+      ],
+    },
+  ],
+  מדריכים: [
+    {
+      title: 'צעד אחר צעד',
+      cards: [
+        { ...images.tummy, title: 'זמן בטן ראשון', text: 'מתחילים בדקות ספורות ביום ומאריכים לפי הקצב של נועם.' },
+        { ...images.week7, title: 'אמבטיה ראשונה', text: 'מים פושרים, אחיזה בטוחה וכמה דקות רגועות — צעד אחר צעד.' },
+        { ...images.feeding, title: 'החתלה בקלות', text: 'הכל במרחק יד לפני שמתחילים — וגם באמצע הלילה זה זורם.' },
+        { ...images.sleep, title: 'השכבה עדינה', text: 'מניחים את נועם רדום אך ער — כך הוא לומד להירדם לבד.' },
+        { ...images.oats, title: 'הכנת בקבוק', text: 'שגרה קבועה של הכנה וניקוי חוסכת זמן יקר בלילה.' },
+        { ...images.bites, title: 'יציאה ראשונה מהבית', text: 'תיק מאורגן מראש הופך כל יציאה לפשוטה יותר.' },
+      ],
+    },
+    {
+      title: 'שגרת היומיום',
+      cards: [
+        { ...images.sleep, title: 'שגרת ערב קבועה', text: 'טקס קצר וחוזר עוזר לנועם להבין שמתקרב זמן שינה.' },
+        { ...images.oats, title: 'בוקר רגוע', text: 'מתחילים את היום לאט — האכלה, אור טבעי וחיוך.' },
+        { ...images.tummy, title: 'משחק יומי', text: 'כמה דקות של משחק על השטיח מחזקות גוף וקשר.' },
+        { ...images.tea, title: 'הפסקות קטנות', text: 'בין האכלות — רגע לנשום, לשתות ולנוח.' },
+        { ...images.week7, title: 'טיול יומי', text: 'אוויר צח עושה טוב לשניכם — גם עשר דקות מספיקות.' },
+        { ...images.feeding, title: 'סיום יום רך', text: 'האכלה אחרונה באור נמוך מסמנת שהלילה מתחיל.' },
+      ],
+    },
+  ],
+  'רגע בשבילך': [
+    {
+      title: 'לנשום רגע',
+      cards: [
+        { ...images.tea, title: 'כוס תה בשקט', text: 'חמש דקות לעצמך כשנועם ישן — גם זה חלק מהטיפול בו.' },
+        { ...images.sleep, title: 'מנוחה בלי אשמה', text: 'כשנועם ישן ביום, מותר גם לך לעצום עיניים.' },
+        { ...images.week7, title: 'דקת נשימה', text: 'שאיפה איטית, נשיפה ארוכה — דקה אחת שמרגיעה את הגוף.' },
+        { ...images.tummy, title: 'מתיחה קלה', text: 'שחרור עדין לכתפיים ולגב אחרי הרבה החזקות והנקות.' },
+        { ...images.oats, title: 'רגע מתוק', text: 'משהו טעים ביד אחת — מגיע לך.' },
+        { ...images.feeding, title: 'לבקש עזרה', text: 'שעה לעצמך כשמישהו אחר מחזיק — מטעינה את כל היום.' },
+      ],
+    },
+    {
+      title: 'טעים ומהיר בשבילך',
+      cards: [
+        { ...images.oats, title: 'שייק שיבולת שועל ותמרים', text: 'מהיר להכנה ביד אחת, משביע ומחזיר אנרגיה בבוקר.' },
+        { ...images.bites, title: 'כדורי טחינה ושקדים', text: 'נשנוש מזין שאפשר להכין מראש ולאכול ליד ההאכלות.' },
+        { ...images.tea, title: 'חליטת קמומיל ושומר', text: 'משקה חמים ומרגיע שתומך בנוזלים ובמנוחה שלך.' },
+        { ...images.feeding, title: 'צלחת מזינה בחמש דקות', text: 'ירקות חתוכים מראש וטחינה — ארוחה קטנה בלי מאמץ.' },
+        { ...images.week7, title: 'מים לפני הכל', text: 'כוס מים ליד ספת ההנקה — תזכורת קטנה שעושה הבדל.' },
+        { ...images.sleep, title: 'ערב מתוק', text: 'תה חם וחטיף ליד המיטה — סיום רך ליום עמוס.' },
+      ],
+    },
+  ],
+}
 
-const guides = [
-  {
-    image: '/images/rec-tummy.png',
-    alt: 'תינוק על שמיכת פעילות',
-    title: 'זמן בטן בצעדים קטנים',
-    text: 'מתחילים בדקות ספורות ביום ומאריכים בהדרגה לפי הקצב של נועם.',
-  },
-  {
-    image: '/images/rec-sleep.png',
-    alt: 'חדר שינה רגוע לתינוק',
-    title: 'בניית שגרת ערב',
-    text: 'טקס קבוע ופשוט שעוזר לנועם להבין שמתקרב זמן שינה.',
-  },
-  {
-    image: '/images/week7.png',
-    alt: 'תינוק שוכב רגוע',
-    title: 'אמבטיה ראשונה',
-    text: 'מים פושרים, אחיזה בטוחה וכמה דקות רגועות — צעד אחר צעד.',
-  },
-]
-
-const forYou = [
-  {
-    image: '/images/recipe-tea.png',
-    alt: 'כוס חליטת קמומיל ושומר חמימה',
-    title: 'כוס תה בשקט',
-    text: 'חמש דקות לעצמך כשנועם ישן — גם זה חלק מהטיפול בו.',
-  },
-  {
-    image: '/images/recipe-oats.png',
-    alt: 'שייק שיבולת שועל ותמרים בכוס קרמיקה',
-    title: 'אנרגיה לבוקר',
-    text: 'שייק מהיר ביד אחת שמחזיר כוחות אחרי לילה קטוע.',
-  },
-  {
-    image: '/images/recipe-bites.png',
-    alt: 'כדורי אנרגיה מטחינה ושקדים',
-    title: 'נשנוש מזין ליד ההאכלה',
-    text: 'כדורי טחינה ושקדים שאפשר להכין מראש ולאכול ביד אחת.',
-  },
-]
+function CardsSection({ title, cards }) {
+  return (
+    <section className="home-page__section">
+      <SectionHeader title={title} />
+      <div className="home-page__cards">
+        {cards.map((card) => (
+          <ContentCard key={card.title} {...card} />
+        ))}
+      </div>
+    </section>
+  )
+}
 
 function HomePage() {
   const navigate = useNavigate()
@@ -165,11 +171,6 @@ function HomePage() {
               startLabel="שבוע 6"
               endLabel="שבוע 8"
             />
-            <div className="home-page__cards">
-              {growthSpurts.map((item) => (
-                <ContentCard key={item.title} {...item} />
-              ))}
-            </div>
           </section>
         )}
 
@@ -198,37 +199,12 @@ function HomePage() {
           </section>
         )}
 
-        {showSection('חשוב לדעת') && (
-          <section className="home-page__section">
-            <SectionHeader title="חשוב לדעת" />
-            <div className="home-page__cards">
-              {importantInfo.map((item) => (
-                <ContentCard key={item.title} {...item} />
-              ))}
-            </div>
-          </section>
-        )}
-
-        {showSection('מדריכים') && (
-          <section className="home-page__section">
-            <SectionHeader title="מדריכים" />
-            <div className="home-page__cards">
-              {guides.map((item) => (
-                <ContentCard key={item.title} {...item} />
-              ))}
-            </div>
-          </section>
-        )}
-
-        {showSection('רגע בשבילך') && (
-          <section className="home-page__section">
-            <SectionHeader title="רגע בשבילך" />
-            <div className="home-page__cards">
-              {forYou.map((item) => (
-                <ContentCard key={item.title} {...item} />
-              ))}
-            </div>
-          </section>
+        {Object.entries(categorySections).map(
+          ([category, sections]) =>
+            showSection(category) &&
+            sections.map((section) => (
+              <CardsSection key={section.title} title={section.title} cards={section.cards} />
+            )),
         )}
 
         {showSection('היום') && (

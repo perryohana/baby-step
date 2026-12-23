@@ -1,6 +1,6 @@
 import './ContentCard.css'
 
-function ContentCard({ variant = 'interactive', image, alt, eyebrow, title, text }) {
+function ContentCard({ variant = 'interactive', image, alt, eyebrow, title, text, source }) {
   if (variant === 'week') {
     return (
       <article className="content-card content-card--week">
@@ -26,6 +26,14 @@ function ContentCard({ variant = 'interactive', image, alt, eyebrow, title, text
       {eyebrow && <span className="content-card__eyebrow">{eyebrow}</span>}
       <h3 className="content-card__title">{title}</h3>
       <p className="content-card__text content-card__text--sm">{text}</p>
+      {source && (
+        <span className="content-card__source">
+          <span className="material-symbols-outlined content-card__source-icon" aria-hidden="true">
+            link
+          </span>
+          {source}
+        </span>
+      )}
     </a>
   )
 }

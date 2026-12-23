@@ -22,19 +22,21 @@
   gap: var(--space-gutter-md);
 }
 
-/* Card rows: one row on wide screens, horizontal scroll on narrow screens */
+/* Card grids: 3 columns on wide screens (6 cards = 2 rows),
+   horizontal scroll on narrow screens */
 .home-page__cards {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--space-gutter-md);
 }
 
 .home-page__cards > * {
-  flex: 1 1 0;
   min-width: 0;
 }
 
 @media (max-width: 767px) {
   .home-page__cards {
+    display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     padding-bottom: var(--space-gutter-sm);
