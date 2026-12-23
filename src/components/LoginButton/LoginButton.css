@@ -1,0 +1,41 @@
+.login-button {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-gutter-sm);
+  padding: var(--space-gutter-lg) var(--space-gutter-xl);
+  border-radius: var(--radius-full);
+  border: none;
+  font-family: var(--text-label-lg-font);
+  font-size: var(--text-label-lg-size);
+  font-weight: var(--text-label-lg-weight);
+  line-height: var(--text-label-lg-line-height);
+  transition: background-color var(--motion-state-change-duration)
+    var(--motion-state-change-easing);
+}
+
+.login-button__icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.login-button--apple {
+  background: var(--color-surface-container-lowest);
+  color: var(--color-on-surface);
+}
+
+.login-button--apple:hover {
+  background: var(--color-surface-container-low);
+}
+
+.login-button--google {
+  background: var(--color-hero-surface-container);
+  color: var(--color-hero-on-surface);
+  border: 1px solid var(--color-hero-outline);
+}
+
+.login-button--google:hover {
+  background: var(--color-hero-surface-container-high);
+}
