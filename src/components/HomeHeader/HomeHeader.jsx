@@ -1,9 +1,9 @@
 import Chip from '../Chip/Chip'
 import './HomeHeader.css'
 
-const categories = ['היום', 'חשוב לדעת', 'קפיצות גדילה', 'מדריכים', 'רגע בשבילך']
+export const categories = ['היום', 'חשוב לדעת', 'קפיצות גדילה', 'מדריכים', 'רגע בשבילך']
 
-function HomeHeader({ onChatClick }) {
+function HomeHeader({ onChatClick, selectedCategory = categories[0], onCategorySelect }) {
   return (
     <header className="home-header">
       <div className="home-header__inner">
@@ -48,8 +48,13 @@ function HomeHeader({ onChatClick }) {
         </div>
 
         <nav className="home-header__chips" aria-label="קטגוריות תוכן">
-          {categories.map((category, index) => (
-            <Chip key={category} label={category} selected={index === 0} />
+          {categories.map((category) => (
+            <Chip
+              key={category}
+              label={category}
+              selected={category === selectedCategory}
+              onClick={() => onCategorySelect?.(category)}
+            />
           ))}
         </nav>
       </div>

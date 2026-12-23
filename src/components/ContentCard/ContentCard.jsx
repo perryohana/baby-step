@@ -18,9 +18,12 @@ function ContentCard({ variant = 'interactive', image, alt, eyebrow, title, text
 
   return (
     <a href="#card" className="content-card content-card--interactive">
-      <div className="content-card__image">
-        <img src={image} alt={alt} />
-      </div>
+      {image && (
+        <div className="content-card__image">
+          <img src={image} alt={alt} />
+        </div>
+      )}
+      {eyebrow && <span className="content-card__eyebrow">{eyebrow}</span>}
       <h3 className="content-card__title">{title}</h3>
       <p className="content-card__text content-card__text--sm">{text}</p>
     </a>
