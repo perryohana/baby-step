@@ -157,6 +157,34 @@
   /* Shadows */
   --shadow-soft: 0 8px 24px -4px rgba(30, 27, 21, 0.06);
 
+  /* Borders */
+  --border-width-sm: 1px;
+  --border-width-md: 2px;
+
+  /* Layout sizes */
+  --size-content-max: 1280px;
+  --size-chat-max: 1024px;
+  --size-form-max: 384px;
+  --size-hero-min-height: 380px;
+  --size-card-scroll-width: 240px;
+
+  /* Control sizes */
+  --size-control-sm: 36px;
+  --size-control-md: 40px;
+  --size-control-lg: 44px;
+  --size-icon-sm: 20px;
+  --size-logo-md: 64px;
+  --size-avatar-upload: 112px;
+
+  /* Card image sizes */
+  --size-card-image-height: 128px;
+  --size-week-image-height: 208px;
+
+  /* Progress sizes */
+  --size-progress-track: 8px;
+  --size-spurt-track: 6px;
+  --size-spurt-knob: 14px;
+
   /* Motion */
   --motion-state-change-duration: 150ms;
   --motion-state-change-delay: 0ms;

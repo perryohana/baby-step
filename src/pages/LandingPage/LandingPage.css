@@ -8,7 +8,7 @@
 .landing-page__main {
   flex: 1;
   width: 100%;
-  max-width: 1280px;
+  max-width: var(--size-content-max);
   margin-inline: auto;
   display: grid;
   grid-template-columns: 7fr 5fr;
@@ -16,7 +16,7 @@
 
 .landing-page__hero {
   position: relative;
-  min-height: 380px;
+  min-height: var(--size-hero-min-height);
   overflow: hidden;
 }
 
@@ -39,7 +39,7 @@
 
 .landing-page__content {
   width: 100%;
-  max-width: 384px;
+  max-width: var(--size-form-max);
   display: flex;
   flex-direction: column;
   gap: var(--space-gutter-xl);

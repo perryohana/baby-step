@@ -16,7 +16,7 @@
 
 .welcome-page__progress {
   width: 100%;
-  max-width: 1280px;
+  max-width: var(--size-content-max);
   margin-inline: auto;
   padding: var(--space-gutter-lg) var(--space-page-margin) 0;
 }
@@ -24,7 +24,7 @@
 .welcome-page__main {
   flex: 1;
   width: 100%;
-  max-width: 1280px;
+  max-width: var(--size-content-max);
   margin-inline: auto;
   padding: var(--space-gutter-xl) var(--space-page-margin);
 }
@@ -54,11 +54,11 @@
 }
 
 .welcome-page__avatar {
-  width: 112px;
-  height: 112px;
+  width: var(--size-avatar-upload);
+  height: var(--size-avatar-upload);
   border-radius: var(--radius-full);
   background: var(--color-surface-container-lowest);
-  border: 2px dashed var(--color-outline);
+  border: var(--border-width-md) dashed var(--color-outline);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -173,7 +173,7 @@
 
 .welcome-page__continue {
   width: 100%;
-  max-width: 384px;
+  max-width: var(--size-form-max);
   display: inline-flex;
   align-items: center;
   justify-content: center;

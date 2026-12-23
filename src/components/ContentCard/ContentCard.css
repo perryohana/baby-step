@@ -12,7 +12,7 @@
   gap: var(--space-gutter-sm);
   padding: var(--space-gutter-md);
   border-radius: var(--radius-lg);
-  border: 1px solid var(--color-surface-container);
+  border: var(--border-width-sm) solid var(--color-surface-container);
   transition: border-color var(--motion-state-change-duration)
     var(--motion-state-change-easing);
 }
@@ -23,7 +23,7 @@
 
 .content-card__image {
   width: 100%;
-  height: 128px;
+  height: var(--size-card-image-height);
   border-radius: var(--radius-sm);
   overflow: hidden;
   background: var(--color-surface-container-low);
@@ -62,7 +62,7 @@
 .content-card__source {
   margin-top: auto;
   padding-top: var(--space-gutter-sm);
-  border-top: 1px solid var(--color-surface-container);
+  border-top: var(--border-width-sm) solid var(--color-surface-container);
   display: flex;
   align-items: center;
   gap: var(--space-gutter-xs);
@@ -86,11 +86,11 @@
   align-items: center;
   padding: var(--space-gutter-lg);
   border-radius: var(--radius-xl);
-  border: 1px solid var(--color-surface-container);
+  border: var(--border-width-sm) solid var(--color-surface-container);
 }
 
 .content-card__week-image {
-  height: 208px;
+  height: var(--size-week-image-height);
   border-radius: var(--radius-md);
   overflow: hidden;
   background: var(--color-surface-container-low);

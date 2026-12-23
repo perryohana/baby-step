@@ -6,8 +6,8 @@
 }
 
 .chat-header__back {
-  width: 40px;
-  height: 40px;
+  width: var(--size-control-md);
+  height: var(--size-control-md);
   border-radius: var(--radius-full);
   border: none;
   background: var(--color-surface-container-low);
@@ -25,8 +25,8 @@
 }
 
 .chat-header__avatar {
-  width: 40px;
-  height: 40px;
+  width: var(--size-control-md);
+  height: var(--size-control-md);
   border-radius: var(--radius-full);
   background: var(--color-primary);
   color: var(--color-on-primary);

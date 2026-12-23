@@ -31,7 +31,7 @@
   flex-direction: column;
   gap: var(--space-gutter-md);
   background: var(--color-surface-container-lowest);
-  border: 1px solid var(--color-surface-container-high);
+  border: var(--border-width-sm) solid var(--color-surface-container-high);
   border-radius: var(--radius-xl);
   border-start-end-radius: var(--radius-sm);
   padding: var(--space-gutter-lg);
@@ -41,7 +41,7 @@
 
 .chat-bubble__source {
   padding-top: var(--space-gutter-sm);
-  border-top: 1px solid var(--color-surface-container);
+  border-top: var(--border-width-sm) solid var(--color-surface-container);
   display: flex;
   align-items: center;
   gap: var(--space-gutter-xs);

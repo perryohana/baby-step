@@ -16,7 +16,7 @@
   padding: var(--space-gutter-sm) var(--space-gutter-lg);
   background: var(--color-surface-container-lowest);
   color: var(--color-on-surface);
-  border: 1px solid var(--color-outline-variant);
+  border: var(--border-width-sm) solid var(--color-outline-variant);
 }
 
 .chip--filter:hover {
@@ -27,7 +27,7 @@
   padding: var(--space-gutter-xs) var(--space-gutter-md);
   background: var(--color-surface-container-low);
   color: var(--color-on-surface);
-  border: 1px solid var(--color-outline-variant);
+  border: var(--border-width-sm) solid var(--color-outline-variant);
   font-size: var(--text-label-sm-size);
   line-height: var(--text-label-sm-line-height);
 }

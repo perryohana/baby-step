@@ -20,8 +20,8 @@
 }
 
 .home-header__avatar {
-  width: 40px;
-  height: 40px;
+  width: var(--size-control-md);
+  height: var(--size-control-md);
   border-radius: var(--radius-full);
   background: var(--color-primary);
   color: var(--color-on-primary);
@@ -82,7 +82,7 @@
   padding: var(--space-gutter-xs) var(--space-gutter-md);
   border-radius: var(--radius-full);
   background: var(--color-surface-container-low);
-  border: 1px solid var(--color-surface-container-high);
+  border: var(--border-width-sm) solid var(--color-surface-container-high);
   white-space: nowrap;
 }
 
@@ -107,8 +107,8 @@
 }
 
 .home-header__icon-button {
-  width: 40px;
-  height: 40px;
+  width: var(--size-control-md);
+  height: var(--size-control-md);
   border-radius: var(--radius-full);
   border: none;
   background: var(--color-surface-container-low);
@@ -174,13 +174,13 @@
   }
 
   .home-header__avatar {
-    width: 36px;
-    height: 36px;
+    width: var(--size-control-sm);
+    height: var(--size-control-sm);
   }
 
   .home-header__icon-button {
-    width: 36px;
-    height: 36px;
+    width: var(--size-control-sm);
+    height: var(--size-control-sm);
   }
 
   .home-header__chat-button {

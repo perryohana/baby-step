@@ -4,7 +4,7 @@
   justify-content: center;
   border-radius: var(--radius-full);
   background: var(--color-surface-container-lowest);
-  border: 1px solid var(--color-outline-variant);
+  border: var(--border-width-sm) solid var(--color-outline-variant);
   color: var(--color-primary-container);
   box-shadow: var(--shadow-soft);
 }
@@ -15,11 +15,11 @@
 }
 
 .logo--md {
-  width: 64px;
-  height: 64px;
+  width: var(--size-logo-md);
+  height: var(--size-logo-md);
 }
 
 .logo--sm {
-  width: 40px;
-  height: 40px;
+  width: var(--size-control-md);
+  height: var(--size-control-md);
 }

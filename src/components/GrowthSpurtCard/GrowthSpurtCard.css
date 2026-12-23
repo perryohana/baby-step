@@ -2,7 +2,7 @@
   width: 100%;
   border-radius: var(--radius-xl);
   background: var(--color-surface-container-low);
-  border: 1px solid var(--color-surface-container-high);
+  border: var(--border-width-sm) solid var(--color-surface-container-high);
   padding: var(--space-gutter-lg);
   display: flex;
   flex-direction: column;
@@ -48,7 +48,7 @@
   padding: var(--space-gutter-xs) var(--space-gutter-md);
   border-radius: var(--radius-full);
   background: var(--color-surface-container-lowest);
-  border: 1px solid var(--color-outline-variant);
+  border: var(--border-width-sm) solid var(--color-outline-variant);
   font-family: var(--text-label-sm-font);
   font-size: var(--text-label-sm-size);
   font-weight: var(--text-label-sm-weight);
@@ -66,7 +66,7 @@
 .growth-spurt-card__track {
   position: relative;
   width: 100%;
-  height: 6px;
+  height: var(--size-spurt-track);
   border-radius: var(--radius-full);
   background: var(--color-surface-container-highest);
   display: flex;
@@ -80,13 +80,13 @@
 }
 
 .growth-spurt-card__knob {
-  width: 14px;
-  height: 14px;
+  width: var(--size-spurt-knob);
+  height: var(--size-spurt-knob);
   border-radius: var(--radius-full);
   background: var(--color-primary);
-  border: 2px solid var(--color-surface-container-lowest);
+  border: var(--border-width-md) solid var(--color-surface-container-lowest);
   box-shadow: var(--shadow-soft);
-  margin-inline-start: -7px;
+  margin-inline-start: calc(var(--size-spurt-knob) / -2);
   flex-shrink: 0;
 }
 
