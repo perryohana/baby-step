@@ -22,14 +22,28 @@
   gap: var(--space-gutter-md);
 }
 
-.home-page__grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+/* Card rows: one row on wide screens, horizontal scroll on narrow screens */
+.home-page__cards {
+  display: flex;
   gap: var(--space-gutter-md);
 }
 
+.home-page__cards > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
 @media (max-width: 767px) {
-  .home-page__grid {
-    grid-template-columns: 1fr;
+  .home-page__cards {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: var(--space-gutter-sm);
+    margin-inline: calc(-1 * var(--space-page-margin));
+    padding-inline: var(--space-page-margin);
+  }
+
+  .home-page__cards > * {
+    flex: 0 0 240px;
+    scroll-snap-align: start;
   }
 }

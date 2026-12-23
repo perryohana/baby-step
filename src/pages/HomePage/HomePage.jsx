@@ -51,55 +51,91 @@ const recipes = [
 
 const importantInfo = [
   {
-    eyebrow: 'בטיחות',
+    image: '/images/rec-sleep.png',
+    alt: 'חדר שינה רגוע לתינוק',
     title: 'שינה בטוחה',
     text: 'משכיבים על הגב, על מזרן יציב וללא כריות או שמיכות רפויות במיטה.',
   },
   {
-    eyebrow: 'בריאות',
+    image: '/images/week7.png',
+    alt: 'תינוק שוכב ומביט למעלה',
     title: 'חום אצל תינוקות',
     text: 'מתחת לגיל 3 חודשים, חום מעל 38 מעלות מחייב פנייה לרופא/ה.',
   },
   {
-    eyebrow: 'מעקב',
+    image: '/images/rec-feeding.png',
+    alt: 'אם מחזיקה את יד תינוקה',
+    title: 'סימני רעב מוקדמים',
+    text: 'תנועות פה וידיים לפה מופיעות לפני הבכי — כדאי להקדים אותו.',
+  },
+  {
+    image: '/images/rec-tummy.png',
+    alt: 'תינוק על שמיכת פעילות',
     title: 'ביקור טיפת חלב',
     text: 'בדיקת השקילה הבאה של נועם מתקרבת — כדאי לקבוע תור מראש.',
   },
 ]
 
+const growthSpurts = [
+  {
+    image: '/images/week7.png',
+    alt: 'תינוק בן 7 שבועות מביט בסקרנות',
+    title: 'שבוע 8: הקפיצה הבאה',
+    text: 'ייתכנו כמה ימים עם יותר בכי ורעב — זה תקין וחולף.',
+  },
+  {
+    image: '/images/rec-feeding.png',
+    alt: 'אם מחזיקה את יד תינוקה',
+    title: 'איך תומכים בקפיצה',
+    text: 'הרבה קרבה, האכלות תכופות ומנוחה עוזרים לעבור אותה בקלות.',
+  },
+  {
+    image: '/images/rec-sleep.png',
+    alt: 'חדר שינה רגוע לתינוק',
+    title: 'שינה בזמן קפיצה',
+    text: 'השינה עשויה להשתבש לכמה ימים — חוזרים לשגרה בהדרגה.',
+  },
+]
+
 const guides = [
   {
-    eyebrow: 'מדריך קצר',
-    title: 'אמבטיה ראשונה',
-    text: 'מים פושרים, אחיזה בטוחה וכמה דקות רגועות — צעד אחר צעד.',
+    image: '/images/rec-tummy.png',
+    alt: 'תינוק על שמיכת פעילות',
+    title: 'זמן בטן בצעדים קטנים',
+    text: 'מתחילים בדקות ספורות ביום ומאריכים בהדרגה לפי הקצב של נועם.',
   },
   {
-    eyebrow: 'מדריך קצר',
-    title: 'החתלה נכונה',
-    text: 'איך מחליפים חיתול בנוחות, בלי לחץ וגם באמצע הלילה.',
-  },
-  {
-    eyebrow: 'מדריך קצר',
+    image: '/images/rec-sleep.png',
+    alt: 'חדר שינה רגוע לתינוק',
     title: 'בניית שגרת ערב',
     text: 'טקס קבוע ופשוט שעוזר לנועם להבין שמתקרב זמן שינה.',
+  },
+  {
+    image: '/images/week7.png',
+    alt: 'תינוק שוכב רגוע',
+    title: 'אמבטיה ראשונה',
+    text: 'מים פושרים, אחיזה בטוחה וכמה דקות רגועות — צעד אחר צעד.',
   },
 ]
 
 const forYou = [
   {
-    eyebrow: 'רגע בשבילך',
-    title: 'דקת נשימה',
-    text: 'שאיפה איטית, נשיפה ארוכה — דקה אחת שמרגיעה את הגוף.',
-  },
-  {
-    eyebrow: 'רגע בשבילך',
-    title: 'מתיחה קלה לגב',
-    text: 'שחרור עדין לכתפיים ולגב התחתון אחרי הרבה החזקות והנקות.',
-  },
-  {
-    eyebrow: 'רגע בשבילך',
+    image: '/images/recipe-tea.png',
+    alt: 'כוס חליטת קמומיל ושומר חמימה',
     title: 'כוס תה בשקט',
     text: 'חמש דקות לעצמך כשנועם ישן — גם זה חלק מהטיפול בו.',
+  },
+  {
+    image: '/images/recipe-oats.png',
+    alt: 'שייק שיבולת שועל ותמרים בכוס קרמיקה',
+    title: 'אנרגיה לבוקר',
+    text: 'שייק מהיר ביד אחת שמחזיר כוחות אחרי לילה קטוע.',
+  },
+  {
+    image: '/images/recipe-bites.png',
+    alt: 'כדורי אנרגיה מטחינה ושקדים',
+    title: 'נשנוש מזין ליד ההאכלה',
+    text: 'כדורי טחינה ושקדים שאפשר להכין מראש ולאכול ביד אחת.',
   },
 ]
 
@@ -129,6 +165,11 @@ function HomePage() {
               startLabel="שבוע 6"
               endLabel="שבוע 8"
             />
+            <div className="home-page__cards">
+              {growthSpurts.map((item) => (
+                <ContentCard key={item.title} {...item} />
+              ))}
+            </div>
           </section>
         )}
 
@@ -149,7 +190,7 @@ function HomePage() {
         {showSection('היום') && (
           <section className="home-page__section">
             <SectionHeader title="המלצות להיום" />
-            <div className="home-page__grid">
+            <div className="home-page__cards">
               {recommendations.map((item) => (
                 <ContentCard key={item.title} {...item} />
               ))}
@@ -160,7 +201,7 @@ function HomePage() {
         {showSection('חשוב לדעת') && (
           <section className="home-page__section">
             <SectionHeader title="חשוב לדעת" />
-            <div className="home-page__grid">
+            <div className="home-page__cards">
               {importantInfo.map((item) => (
                 <ContentCard key={item.title} {...item} />
               ))}
@@ -171,7 +212,7 @@ function HomePage() {
         {showSection('מדריכים') && (
           <section className="home-page__section">
             <SectionHeader title="מדריכים" />
-            <div className="home-page__grid">
+            <div className="home-page__cards">
               {guides.map((item) => (
                 <ContentCard key={item.title} {...item} />
               ))}
@@ -182,7 +223,7 @@ function HomePage() {
         {showSection('רגע בשבילך') && (
           <section className="home-page__section">
             <SectionHeader title="רגע בשבילך" />
-            <div className="home-page__grid">
+            <div className="home-page__cards">
               {forYou.map((item) => (
                 <ContentCard key={item.title} {...item} />
               ))}
@@ -193,7 +234,7 @@ function HomePage() {
         {showSection('היום') && (
           <section className="home-page__section">
             <SectionHeader title="מתכון לשלב" subtitle="טעימות מתחילות לרוב מגיל 6 חודשים" />
-            <div className="home-page__grid">
+            <div className="home-page__cards">
               {recipes.map((item) => (
                 <ContentCard key={item.title} {...item} />
               ))}
