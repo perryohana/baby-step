@@ -1,0 +1,103 @@
+.growth-spurt-card {
+  width: 100%;
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-container-low);
+  border: 1px solid var(--color-surface-container-high);
+  padding: var(--space-gutter-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-gutter-md);
+}
+
+.growth-spurt-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-gutter-md);
+}
+
+.growth-spurt-card__titles {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.growth-spurt-card__eyebrow {
+  font-family: var(--text-body-sm-font);
+  font-size: var(--text-body-sm-size);
+  line-height: var(--text-body-sm-line-height);
+  color: var(--color-on-surface-variant);
+}
+
+.growth-spurt-card__title {
+  font-family: var(--text-title-md-font);
+  font-size: var(--text-title-md-size);
+  font-weight: var(--text-title-md-weight);
+  line-height: var(--text-title-md-line-height);
+  color: var(--color-on-surface);
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.growth-spurt-card__badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-gutter-xs) var(--space-gutter-md);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  font-family: var(--text-label-sm-font);
+  font-size: var(--text-label-sm-size);
+  font-weight: var(--text-label-sm-weight);
+  line-height: var(--text-label-sm-line-height);
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.growth-spurt-card__progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-gutter-xs);
+}
+
+.growth-spurt-card__track {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-container-highest);
+  display: flex;
+  align-items: center;
+}
+
+.growth-spurt-card__fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+}
+
+.growth-spurt-card__knob {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  border: 2px solid var(--color-surface-container-lowest);
+  box-shadow: var(--shadow-soft);
+  margin-inline-start: -7px;
+  flex-shrink: 0;
+}
+
+.growth-spurt-card__range {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--text-label-sm-font);
+  font-size: var(--text-label-sm-size);
+  font-weight: var(--text-label-sm-weight);
+  line-height: var(--text-label-sm-line-height);
+  color: var(--color-on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
