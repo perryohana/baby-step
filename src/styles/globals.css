@@ -1,0 +1,175 @@
+/* Baby Step — design tokens (light mode), from DESIGN.md */
+
+:root {
+  /* Colors */
+  --color-primary: #264336;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #3D5A4C;
+  --color-on-primary-container: #B0D0BE;
+  --color-secondary: #8C4E37;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #FFAD91;
+  --color-on-secondary-container: #793E29;
+  --color-tertiary: #493B25;
+  --color-on-tertiary: #FFFFFF;
+  --color-tertiary-container: #61523A;
+  --color-on-tertiary-container: #DBC6A8;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #93000A;
+  --color-background: #FFF8F0;
+  --color-on-background: #1E1B15;
+  --color-surface: #FFF8F0;
+  --color-surface-dim: #E0D9CE;
+  --color-surface-bright: #FFF8F0;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #FAF3E7;
+  --color-surface-container: #F4EDE2;
+  --color-surface-container-high: #EFE7DC;
+  --color-surface-container-highest: #E9E1D7;
+  --color-on-surface: #1E1B15;
+  --color-surface-variant: #DEE4DE;
+  --color-on-surface-variant: #424844;
+  --color-outline: #727974;
+  --color-outline-variant: #C2C8C2;
+  --color-inverse-surface: #333029;
+  --color-inverse-on-surface: #F7F0E5;
+  --color-inverse-primary: #AECEBC;
+  --color-shadow: #000000;
+  --color-scrim: #000000;
+
+  /* Font families */
+  --font-heading: 'Rubik', system-ui, sans-serif;
+  --font-body: 'Heebo', system-ui, sans-serif;
+
+  /* Typography — display-lg */
+  --text-display-lg-font: var(--font-heading);
+  --text-display-lg-size: 36px;
+  --text-display-lg-weight: 600;
+  --text-display-lg-line-height: 44px;
+  --text-display-lg-letter-spacing: -0.25px;
+
+  /* Typography — display-lg-mobile */
+  --text-display-lg-mobile-font: var(--font-heading);
+  --text-display-lg-mobile-size: 28px;
+  --text-display-lg-mobile-weight: 600;
+  --text-display-lg-mobile-line-height: 36px;
+  --text-display-lg-mobile-letter-spacing: -0.2px;
+
+  /* Typography — headline-lg */
+  --text-headline-lg-font: var(--font-heading);
+  --text-headline-lg-size: 28px;
+  --text-headline-lg-weight: 600;
+  --text-headline-lg-line-height: 36px;
+  --text-headline-lg-letter-spacing: -0.15px;
+
+  /* Typography — headline-lg-mobile */
+  --text-headline-lg-mobile-font: var(--font-heading);
+  --text-headline-lg-mobile-size: 24px;
+  --text-headline-lg-mobile-weight: 600;
+  --text-headline-lg-mobile-line-height: 32px;
+  --text-headline-lg-mobile-letter-spacing: -0.1px;
+
+  /* Typography — headline-md */
+  --text-headline-md-font: var(--font-heading);
+  --text-headline-md-size: 20px;
+  --text-headline-md-weight: 600;
+  --text-headline-md-line-height: 28px;
+  --text-headline-md-letter-spacing: 0px;
+
+  /* Typography — title-md */
+  --text-title-md-font: var(--font-heading);
+  --text-title-md-size: 17px;
+  --text-title-md-weight: 500;
+  --text-title-md-line-height: 24px;
+  --text-title-md-letter-spacing: 0px;
+
+  /* Typography — body-lg */
+  --text-body-lg-font: var(--font-body);
+  --text-body-lg-size: 16px;
+  --text-body-lg-weight: 400;
+  --text-body-lg-line-height: 25px;
+  --text-body-lg-letter-spacing: 0px;
+
+  /* Typography — body-md */
+  --text-body-md-font: var(--font-body);
+  --text-body-md-size: 15px;
+  --text-body-md-weight: 400;
+  --text-body-md-line-height: 23px;
+  --text-body-md-letter-spacing: 0px;
+
+  /* Typography — body-sm */
+  --text-body-sm-font: var(--font-body);
+  --text-body-sm-size: 13px;
+  --text-body-sm-weight: 400;
+  --text-body-sm-line-height: 19px;
+  --text-body-sm-letter-spacing: 0px;
+
+  /* Typography — label-lg */
+  --text-label-lg-font: var(--font-body);
+  --text-label-lg-size: 15px;
+  --text-label-lg-weight: 500;
+  --text-label-lg-line-height: 20px;
+  --text-label-lg-letter-spacing: 0px;
+
+  /* Typography — label-md */
+  --text-label-md-font: var(--font-body);
+  --text-label-md-size: 13px;
+  --text-label-md-weight: 500;
+  --text-label-md-line-height: 18px;
+  --text-label-md-letter-spacing: 0px;
+
+  /* Typography — label-sm */
+  --text-label-sm-font: var(--font-body);
+  --text-label-sm-size: 12px;
+  --text-label-sm-weight: 500;
+  --text-label-sm-line-height: 16px;
+  --text-label-sm-letter-spacing: 0px;
+
+  /* Spacing */
+  --space-gutter-xs: 4px;
+  --space-gutter-sm: 8px;
+  --space-gutter-md: 12px;
+  --space-gutter-lg: 16px;
+  --space-gutter-xl: 24px;
+  --space-section: 28px;
+  --space-page-margin: 20px;
+
+  /* Border radius */
+  --radius-sm: 8px;
+  --radius-default: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-soft: 0 8px 24px -4px rgba(30, 27, 21, 0.06);
+
+  /* Motion */
+  --motion-state-change-duration: 150ms;
+  --motion-state-change-delay: 0ms;
+  --motion-state-change-easing: ease-out;
+  --motion-surface-enter-duration: 250ms;
+  --motion-surface-enter-delay: 0ms;
+  --motion-surface-enter-easing: cubic-bezier(0.2, 0, 0, 1);
+  --motion-surface-exit-duration: 180ms;
+  --motion-surface-exit-delay: 0ms;
+  --motion-surface-exit-easing: cubic-bezier(0.3, 0, 1, 1);
+}
+
+/* Base */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-on-background);
+  font-family: var(--text-body-lg-font);
+  font-size: var(--text-body-lg-size);
+  font-weight: var(--text-body-lg-weight);
+  line-height: var(--text-body-lg-line-height);
+}
