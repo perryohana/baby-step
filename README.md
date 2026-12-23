@@ -1,16 +1,41 @@
-# React + Vite
+# Baby Step
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Baby Step is a calm, warm Hebrew (RTL) website for new parents, following their baby's
+development week by week. It is a static front-end prototype built with React and Vite:
+all content is placeholder data, with no backend, API or real login. The visual design
+follows [DESIGN.md](DESIGN.md) and the web screens in the [stitch](stitch/) folder.
 
-Currently, two official plugins are available:
+## Pages
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Page | URL | Description |
+| --- | --- | --- |
+| LandingPage | `/` | Welcome screen with the Baby Step logo and Apple/Google sign-in buttons |
+| WelcomeQuestionsPage | `/welcome-questions` | Onboarding form: who is using the app, names, child's gender and birth date |
+| HomePage | `/home` | The content feed: growth spurts, what to expect this week, daily tips and recipes, filtered by category chips |
+| ChatPage | `/chat` | Chat with Baby Step: question and answer bubbles with suggested questions |
 
-## React Compiler
+Navigation: the sign-in buttons lead to the onboarding form, "המשך" leads to the home
+feed, "שאלי את Baby Step" opens the chat, and the chat's back button returns home.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Running the project
 
-## Expanding the Oxlint configuration
+```bash
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Then open http://localhost:5173/ in a browser.
+
+Other scripts:
+
+```bash
+npm run build    # production build into dist/
+npm run preview  # serve the production build locally
+```
+
+## Project structure
+
+- `src/components/` — one folder per component, each with a `.jsx` and a `.css` file
+- `src/pages/` — the four pages
+- `src/styles/globals.css` — all design tokens (colors, typography, spacing, sizes) as CSS variables
+- `stitch/` — the reference design screens
